@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SmogLab Almaty: why winter smog gets trapped, and what clears it</title>
+  <meta name="description" content="An interactive, verified air-pollution model of Almaty: advection–diffusion in the winter inversion layer, calibrated to observations, with policy scenarios such as CHP-2's switch to gas.">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <img src="assets/icon.svg" alt="" width="40" height="40">
+      <div>
+        <p class="name">SmogLab <span>Almaty</span></p>
+        <p class="tagline">Why winter smog gets trapped over the city, and what actually clears it.</p>
+      </div>
+    </div>
+    <nav class="tabs" role="tablist" aria-label="Sections">
+      <button role="tab" id="tab-explore" aria-controls="panel-explore" aria-selected="true">Explore</button>
+      <button role="tab" id="tab-verify" aria-controls="panel-verify" aria-selected="false">Verification</button>
+      <button role="tab" id="tab-method" aria-controls="panel-method" aria-selected="false">Method &amp; sources</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- EXPLORE -->
+    <section id="panel-explore" role="tabpanel" aria-labelledby="tab-explore">
+      <div class="layout">
+        <div class="map-col">
+          <div class="map-wrap">
+            <canvas id="map" width="768" height="624" aria-label="Map of PM2.5 over Almaty" role="img"></canvas>
+            <canvas id="wind" width="768" height="624" aria-hidden="true"></canvas>
+            <div class="map-status" id="map-status" role="status"></div>
+            <div class="probe" id="probe" hidden></div>
+          </div>
+          <div class="legend" aria-label="Colour scale">
+            <span class="legend-title">PM2.5, µg/m³ (WHO 24-hour guideline 15; interim targets 50, 75, 100, 150)</span>
+            <div class="legend-bar"></div>
+            <div class="legend-ticks"><span>5</span><span>15</span><span>50</span><span>75</span><span>100</span><span>150</span><span>300+</span></div>
+          </div>
+          <p class="hint">Click anywhere on the map to see the PM2.5 there and where it comes from. The map is schematic: mountains (Ile Alatau) to the south, the city on the plain below.</p>
+        </div>
+
+        <div class="side">
+          <div class="card result">
+            <p class="eyebrow">City-average PM2.5</p>
+            <p class="big"><span id="city-mean">–</span> <small>µg/m³</small></p>
+            <p class="who" id="who-x"></p>
+            <p class="delta" id="delta"></p>
+            <ul class="monitors" id="monitors"></ul>
+          </div>
+
+          <div class="card">
+            <h2>1. Weather</h2>
+            <div class="presets" role="radiogroup" aria-label="Weather preset" id="presets"></div>
+            <details id="custom-weather">
+              <summary>Custom weather</summary>
+              <label class="slider"><span>Mixing height (inversion top) <output id="h-out"></output></span>
+                <input type="range" id="h" min="100" max="2000" step="10"></label>
+              <label class="slider"><span>Wind speed <output id="ws-out"></output></span>
+                <input type="range" id="ws" min="0.2" max="6" step="0.1"></label>
+              <label class="slider"><span>Wind from <output id="wd-out"></output></span>
+                <input type="range" id="wd" min="0" max="355" step="5"></label>
+              <button class="btn" id="apply-weather">Apply custom weather</button>
+            </details>
+          </div>
+
+          <div class="card">
+            <h2>2. Policies</h2>
+            <label class="toggle"><input type="checkbox" id="p-chp2"> <span><b>CHP-2 runs on gas</b><br><small>Emissions expected to fall ~14× (37.3 → 2.7 kt/yr). The conversion was 97% complete in Nov 2026.</small></span></label>
+            <label class="toggle"><input type="checkbox" id="p-chp3"> <span><b>CHP-3 runs on gas</b><br><small>Plant emissions reported to fall 88%. Planned after CHP-2.</small></span></label>
+            <label class="slider"><span>Private houses switched from coal to gas <output id="stoves-out"></output></span>
+              <input type="range" id="p-stoves" min="0" max="100" step="5" value="0"></label>
+            <label class="slider"><span>Cut in traffic emissions <output id="traffic-out"></output></span>
+              <input type="range" id="p-traffic" min="0" max="60" step="5" value="0"></label>
+            <div class="row">
+              <button class="btn ghost" id="reset-policy">No policy</button>
+              <button class="btn ghost" id="all-policy">All policies</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2>Where the PM2.5 comes from</h2>
+            <p class="small muted" id="contrib-where">City average, steady state</p>
+            <div id="contrib"></div>
+          </div>
+
+          <div class="card">
+            <h2>Watch it build up</h2>
+            <p class="small muted">Start from clean air and let this weather and these emissions run for 48 hours.</p>
+            <button class="btn primary" id="play">▶ Run 48 hours</button>
+            <canvas id="series" width="360" height="140" aria-label="City-average PM2.5 over time" role="img"></canvas>
+          </div>
+
+          <details class="card">
+            <summary><b>Advanced: source shares used for calibration</b></summary>
+            <p class="small muted">The model is calibrated so the typical winter day gives the observed 94 µg/m³ city mean. Published source apportionments differ, so you can change the shares (they are renormalised to 100%).</p>
+            <label class="slider"><span>Traffic <output id="sh-traffic-out"></output></span><input type="range" id="sh-traffic" min="5" max="80" step="5"></label>
+            <label class="slider"><span>Coal stoves <output id="sh-stoves-out"></output></span><input type="range" id="sh-stoves" min="5" max="80" step="5"></label>
+            <label class="slider"><span>CHP plants <output id="sh-chp-out"></output></span><input type="range" id="sh-chp" min="5" max="80" step="5"></label>
+            <label class="slider"><span>Other urban <output id="sh-other-out"></output></span><input type="range" id="sh-other" min="0" max="40" step="5"></label>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- VERIFICATION -->
+    <section id="panel-verify" role="tabpanel" aria-labelledby="tab-verify" hidden>
+      <div class="card wide">
+        <h2>Is the model right? Six numerical checks and two checks against observations</h2>
+        <p>Each check runs the same code as the map, live in your browser.</p>
+        <button class="btn primary" id="run-verify">Run all checks</button>
+        <table class="checks" id="checks">
+          <thead><tr><th scope="col">Check</th><th scope="col">Measured</th><th scope="col">Required</th><th scope="col">Result</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- METHOD -->
+    <section id="panel-method" role="tabpanel" aria-labelledby="tab-method" hidden>
+      <article class="card wide prose">
+        <h2>The physics</h2>
+        <p>In winter, cold air settles in the Almaty basin under a warm layer above it: a <b>temperature inversion</b>. Pollution mixes only up to the inversion top (the <b>mixing height</b> <i>H</i>), and the mountains to the south block the air from moving away. SmogLab models the PM2.5 concentration <i>C</i>, averaged over that mixed layer:</p>
+        <p class="eq">∂C/∂t + u·∇C = ∇·(K∇C) + S(x,y)/H − (vₑ + v<sub>d</sub>)/H · C</p>
+        <ul>
+          <li><b>u·∇C</b>: the wind carries pollution (blocked by the mountains).</li>
+          <li><b>∇·(K∇C)</b>: turbulent mixing spreads it out (K is the eddy diffusivity).</li>
+          <li><b>S/H</b>: emissions dilute into a layer of height H, so a shallow inversion gives high concentrations.</li>
+          <li><b>(vₑ + v<sub>d</sub>)/H · C</b>: air escapes through the inversion top (ventilation) or particles settle (deposition).</li>
+        </ul>
+        <p>Halving the mixing height or the wind speed roughly doubles the concentration. This is why the same emissions give clean air in summer (H ≈ 1970 m) and smog in winter (H ≈ 393 m).</p>
+
+        <h2>The numerics</h2>
+        <ul>
+          <li>Finite volumes on a 128 × 104 grid of 250 m cells (32 × 26 km).</li>
+          <li>Advection: dimension-split Lax–Wendroff flux with a <b>van Leer limiter</b> (TVD). Second order, no negative concentrations, no artificial peaks.</li>
+          <li>Diffusion: explicit 5-point scheme with no flux into the mountains.</li>
+          <li>Loss: exact exponential, split symmetrically around the emission step (second order in time).</li>
+          <li>Time step chosen automatically from the Courant (CFL) and diffusion stability limits.</li>
+          <li>One tracer per source group, so the source contributions add up exactly.</li>
+          <li>Because the equation is linear in emissions, the app computes one field per source once per weather situation (in a Web Worker), and every policy mix after that is an instant weighted sum.</li>
+        </ul>
+
+        <h2>Calibration and checks against observations</h2>
+        <p>A one-year radiosonde study at Nazarbayev University found a winter mean PM2.5 of <b>94.0 µg/m³</b> with a mean boundary-layer height of <b>393 m</b>, and a summer mean of <b>9.9 µg/m³</b> with <b>1970 m</b>. SmogLab scales the emission rates once so the typical winter day reproduces 94 µg/m³. The summer value is <b>not fitted</b>: switching off stove heating, running the CHPs at 30% for hot water, and using summer mixing height and wind, the model predicts the summer mean on its own (see Verification).</p>
+
+        <h2>Assumptions and limitations</h2>
+        <ul>
+          <li>The map is schematic. Source positions and the road grid show the structure of the city, not exact addresses.</li>
+          <li>One vertical layer: stacks taller than the inversion would partly emit above it; this model mixes all emissions into the layer.</li>
+          <li>Steady wind per scenario; real winds change through the day (mountain–valley breezes).</li>
+          <li>PM2.5 is treated as one pollutant with linear chemistry; secondary aerosol formation is not modelled explicitly.</li>
+          <li>Source shares are uncertain, and published estimates differ. The app lets you change them.</li>
+          <li>Results are for exploring mechanisms and comparing scenarios, not for forecasting a specific day.</li>
+        </ul>
+
+        <h2>Sources</h2>
+        <ol class="sources">
+          <li>Tursumbayeva M., Kerimray A., Karaca F., Permadi D.A. (2022). <i>Planetary Boundary Layer and its Relationship with PM2.5 Concentrations in Almaty, Kazakhstan.</i> Aerosol and Air Quality Research 22(8), 210294. <a href="https://doi.org/10.4209/aaqr.210294">doi:10.4209/aaqr.210294</a></li>
+          <li>Samruk-Kazyna: CHP-2 emissions to fall from 37.3 to 2.7 thousand tonnes a year after conversion to gas. <a href="https://sk.kz/press-center/news/79337/?lang=en">sk.kz</a></li>
+          <li>Trend News Agency (28 Nov 2026): CHP-2 gas conversion 97% complete. <a href="https://www.trend.az/casia/kazakhstan/4251733.html">trend.az</a></li>
+          <li>Kyushu University study: of over 46 thousand tonnes of stationary-source emissions in Almaty in 2021, 38 thousand came from CHP-2. <a href="https://catalog.lib.kyushu-u.ac.jp/opac_download_md/7172249/pp127-136.pdf">catalog.lib.kyushu-u.ac.jp</a></li>
+          <li>Global Energy Monitor: CHP-3 gas conversion reported to cut plant emissions by 88%. <a href="https://www.gem.wiki/Almaty-3_power_station">gem.wiki</a></li>
+          <li>Review in <i>Urban Science</i> (2025) citing the World Bank: household solid-fuel heating ≈ 25% of Almaty's population-weighted PM2.5. <a href="https://www.mdpi.com/2413-8851/9/11/464">mdpi.com</a></li>
+          <li>AFP (2020), citing the Almaty city administration: power stations just over a quarter of emissions, vehicles about half. <a href="https://thenews.com.pk/print/616213-smog-veils-central-asia-cities-as-smoky-stoves-choke-locals">thenews.com.pk</a></li>
+          <li>WHO Global Air Quality Guidelines (2021): 24-hour PM2.5 guideline 15 µg/m³, interim targets 150, 100, 75 and 50 µg/m³.</li>
+        </ol>
+      </article>
+    </section>
+  </main>
+
+  <footer class="foot">SmogLab Almaty · Asadulla Yarulin · Open source (MIT) · <a href="https://github.com/asthhh/smoglab">github.com/asthhh/smoglab</a></footer>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
