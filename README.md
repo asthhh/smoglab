@@ -75,6 +75,22 @@ Depth-averaged PM2.5 concentration *C* in the mixed layer of height *H*:
 
 The summer check is the important one: with summer mixing height and wind, no stove heating and CHPs at 30% for hot water, the model predicts the observed summer mean without any further tuning.
 
+## Uncertainty (added 22 December 2026)
+
+200 versions of the model, each with 20 uncertain inputs changed at once (weather in both seasons, source shares, CHP split, gas-conversion factors) and re-calibrated to 94 µg/m³:
+
+| Result | Median | 90% range |
+|---|---|---|
+| CHP-2 on gas, fall in winter city mean | 19.1% | 10.7–29.6% |
+| All four policies, winter city mean | 56.9 µg/m³ | 49.7–62.7 |
+| Summer mean (not fitted; observed 9.9) | 10.0 µg/m³ | 6.4–14.1 |
+
+- The CHP-2 result depends almost only on the CHPs' share of winter PM2.5 (rank regression coefficient 0.98): better source apportionment, not better weather data, would narrow it.
+- CHP-3 lies north of the city: under southerly winter winds its conversion changes the city mean by at most 0.002 µg/m³ in all 200 versions, while a location-blind box model would credit it with 2.9.
+- Halving the grid cell (250 → 125 m) changes results by less than 0.1%.
+
+See the app's **Uncertainty** tab, `docs/uq/SmogLab-uncertainty-report.pdf` and `uq/`.
+
 ## Limitations
 
 - The map is schematic. Positions show the structure of the city, not exact addresses.
@@ -107,6 +123,9 @@ js/verify.js    verification suite (used by tests and the Verification tab)
 js/almaty.js    city geometry, sources, weather presets, calibration, policies
 js/worker.js    steady-state solver in a Web Worker
 js/app.js       interactive map and controls
+js/uq.js        Uncertainty tab (reads docs/uq/uq.json)
+uq/             Monte Carlo, sensitivity and grid-convergence scripts and data
+docs/uq/        uncertainty figures, results file and PDF report
 tests/          Node test suite
 ```
 

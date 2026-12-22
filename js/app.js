@@ -4,6 +4,7 @@ import {
 } from "./almaty.js";
 import { Simulation, makeField } from "./model.js";
 import { NUMERICAL_TESTS } from "./verify.js";
+import { showUncertainty } from "./uq.js";
 
 const $ = (s) => document.querySelector(s);
 const model = buildCity();
@@ -76,9 +77,13 @@ let seasonShown = "winter";
 async function update() {
   if (!state.base) await recalibrate();
   const m = meteoNow(), season = seasonNow();
-  status("Solving for this weather")(0);
-  const f = await unitFields(m, status("Solving for this weather"));
-  if (m !== meteoNow()) return; // the user picked something else meanwhile
+  const key = JSON.stringify([m.H, m.speed, m.from, m.K, m.ve, m.vd]);
+  state.solving = key; // only the newest request may write the status line
+  const show = status("Solving for this weather");
+  show(0);
+  const f = await unitFields(m, (p) => { if (state.solving === key) show(p); });
+  if (state.solving !== key) return; // the user picked something else meanwhile
+  state.solving = null;
   fieldsNow = f; meteoShown = m; seasonShown = season;
   $("#map-status").textContent = "";
   render();
@@ -397,9 +402,10 @@ for (const k of ["traffic", "stoves", "chp", "other"]) $(`#sh-${k}`).addEventLis
 });
 
 // tabs
-const TABS = ["explore", "verify", "method"];
+const TABS = ["explore", "verify", "uq", "method"];
 for (const t of TABS) $(`#tab-${t}`).addEventListener("click", () => {
   for (const u of TABS) { $(`#tab-${u}`).setAttribute("aria-selected", String(u === t)); $(`#panel-${u}`).hidden = u !== t; }
+  if (t === "uq") showUncertainty();
 });
 
 // ------------------------------------------------------------------ verification tab

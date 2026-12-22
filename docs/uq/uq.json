@@ -1,0 +1,298 @@
+{
+ "n": 200,
+ "nInputs": 20,
+ "inputs": [
+  {
+   "key": "H",
+   "label": "Winter mixing height",
+   "lo": 300.69913585115563,
+   "hi": 499.5822540334931
+  },
+  {
+   "key": "speed",
+   "label": "Winter wind speed",
+   "lo": 0.5029150454923309,
+   "hi": 1.197299930057885
+  },
+  {
+   "key": "from",
+   "label": "Winter wind direction",
+   "lo": 130.0977390218811,
+   "hi": 189.79878393849947
+  },
+  {
+   "key": "K",
+   "label": "Winter eddy diffusivity",
+   "lo": 50.173124334214585,
+   "hi": 199.08444770644212
+  },
+  {
+   "key": "ve",
+   "label": "Winter ventilation velocity",
+   "lo": 0.0010006963615679,
+   "hi": 0.0039804596346617
+  },
+  {
+   "key": "vd",
+   "label": "Deposition velocity",
+   "lo": 0.000505730673451,
+   "hi": 0.0019983461629587
+  },
+  {
+   "key": "background",
+   "label": "Regional background",
+   "lo": 3.0166107398662225,
+   "hi": 7.980950893249188
+  },
+  {
+   "key": "Hs",
+   "label": "Summer mixing height",
+   "lo": 1602.23294119277,
+   "hi": 2298.74290925707
+  },
+  {
+   "key": "speeds",
+   "label": "Summer wind speed",
+   "lo": 1.502734539359679,
+   "hi": 2.9997250537759026
+  },
+  {
+   "key": "froms",
+   "label": "Summer wind direction",
+   "lo": 130.51632578747214,
+   "hi": 249.6403074243217
+  },
+  {
+   "key": "Ks",
+   "label": "Summer eddy diffusivity",
+   "lo": 100.6152862764496,
+   "hi": 397.4989163004655
+  },
+  {
+   "key": "ves",
+   "label": "Summer ventilation velocity",
+   "lo": 0.0050008740120095,
+   "hi": 0.0199790958816343
+  },
+  {
+   "key": "chpSummer",
+   "label": "Summer CHP load",
+   "lo": 0.2009203980511992,
+   "hi": 0.3991314198838526
+  },
+  {
+   "key": "chp2Split",
+   "label": "CHP-2 part of CHP emissions",
+   "lo": 0.7007258044658261,
+   "hi": 0.8997444164104962
+  },
+  {
+   "key": "chp2Gas",
+   "label": "CHP-2 emissions left on gas",
+   "lo": 0.0504643629458768,
+   "hi": 0.149962763420648
+  },
+  {
+   "key": "chp3Gas",
+   "label": "CHP-3 emissions left on gas",
+   "lo": 0.0602363240718428,
+   "hi": 0.1998879905329108
+  },
+  {
+   "key": "sTraffic",
+   "label": "Traffic share",
+   "lo": 0.2895829237608142,
+   "hi": 0.7109225814474802
+  },
+  {
+   "key": "sStoves",
+   "label": "Coal-stove share",
+   "lo": 0.0698028166427324,
+   "hi": 0.4315525475224416
+  },
+  {
+   "key": "sChp",
+   "label": "CHP share",
+   "lo": 0.0887090935705273,
+   "hi": 0.4317819319471889
+  },
+  {
+   "key": "sOther",
+   "label": "Other-sources share",
+   "lo": 0.002414720057988,
+   "hi": 0.1902962502489399
+  }
+ ],
+ "outputs": {
+  "dCHP2": {
+   "median": 17.914780106407626,
+   "p5": 10.078265262593531,
+   "p95": 27.803542710747408,
+   "nominal": 19.22232371103884
+  },
+  "dCHP2pct": {
+   "median": 19.05827670894428,
+   "p5": 10.721558789993122,
+   "p95": 29.578236926327026,
+   "nominal": 20.449280543658336,
+   "bootSE": {
+    "p5": 0.748,
+    "median": 0.492,
+    "p95": 1.047
+   }
+  },
+  "dCHP3": {
+   "median": 7.032951998553472e-11,
+   "p5": 0.0,
+   "p95": 2.3467349317485234e-05,
+   "nominal": 5.9969806898152456e-12
+  },
+  "winter_all": {
+   "median": 56.90786237557154,
+   "p5": 49.69504416055501,
+   "p95": 62.68001867036761,
+   "nominal": 55.642676288955165,
+   "bootSE": {
+    "p5": 0.759,
+    "median": 0.417,
+    "p95": 0.643
+   }
+  },
+  "dAllpct": {
+   "median": 39.45972087705156,
+   "p5": 33.31912907407702,
+   "p95": 47.13293174409043,
+   "nominal": 40.80566352238813
+  },
+  "summerPred": {
+   "median": 9.9673006025707,
+   "p5": 6.3776511069891075,
+   "p95": 14.101170130499213,
+   "nominal": 9.235423976934317,
+   "bootSE": {
+    "p5": 0.263,
+    "median": 0.155,
+    "p95": 0.504
+   }
+  },
+  "base_rollback": {
+   "median": 56.42217646357618,
+   "p5": 46.10281447202946,
+   "p95": 66.62181012384573,
+   "nominal": 56.175
+  },
+  "base_boxH": {
+   "median": 16.080682041060918,
+   "p5": 12.349231173241229,
+   "p95": 20.745500361533143,
+   "nominal": 15.209022842639593
+  },
+  "base_boxVC": {
+   "median": 9.54372209137702,
+   "p5": 6.272691255371794,
+   "p95": 13.390121163097458,
+   "nominal": 9.083609137055838
+  }
+ },
+ "summer": {
+  "observed": 9.9,
+  "within30": 0.81,
+  "obsPercentile": 47.5
+ },
+ "ladder": [
+  {
+   "label": "Emissions only (proportional rollback)",
+   "median": 56.42217646357618,
+   "p5": 46.10281447202946,
+   "p95": 66.62181012384573,
+   "ours": false,
+   "verdict": "0% of versions within \u00b130%"
+  },
+  {
+   "label": "Box model: + dilution by mixing height",
+   "median": 16.080682041060918,
+   "p5": 12.349231173241229,
+   "p95": 20.745500361533143,
+   "ours": false,
+   "verdict": "8% of versions within \u00b130%"
+  },
+  {
+   "label": "Box model: + mixing height \u00d7 wind (ventilation coefficient)",
+   "median": 9.54372209137702,
+   "p5": 6.272691255371794,
+   "p95": 13.390121163097458,
+   "ours": false,
+   "verdict": "84% of versions within \u00b130%"
+  },
+  {
+   "label": "SmogLab: 2D transport, terrain, ventilation",
+   "median": 9.9673006025707,
+   "p5": 6.3776511069891075,
+   "p95": 14.101170130499213,
+   "ours": true,
+   "verdict": "81% of versions within \u00b130%"
+  }
+ ],
+ "ladderNote": "Emissions alone would leave summer at 56.4 \u00b5g/m\u00b3, five times the observation. Dilution by the deeper mixed layer brings it to 16.1; adding wind brings a box model to 9.5, and SmogLab gives 10.0. The observed 9.9 \u00b5g/m\u00b3 sits at the 48th percentile of SmogLab's 200 versions. So the seasonal contrast is explained by mixing height and wind together. A box model gets the city mean too, but it cannot say where pollution goes, which is what the next findings need.",
+ "sensNote": "The CHP-2 result depends almost only on how much of winter PM2.5 the CHPs cause (coefficient 0.98, R\u00b2 0.99). Weather hardly matters, because each version is re-calibrated to the observed 94 \u00b5g/m\u00b3. So a better source apportionment, not a better weather model, is what would narrow the forecast for CHP-2. The summer check depends on the regional background and on wind and mixing height, which is the physics it is meant to test.",
+ "chp3Note": "In all 200 versions, converting CHP-3 to gas changed the winter city mean by at most 0.002 \u00b5g/m\u00b3. CHP-3 stands north of the city, and under the usual southerly (down-slope) winter wind its smoke leaves the city. With a steady wind from the north and the same emissions, the same switch saves 11.8 \u00b5g/m\u00b3, while a box model that ignores location would always credit it with 2.9. Where a plant stands relative to the wind matters as much as how much it emits: the CHP-3 decision needs the city's day\u2013night wind cycle, which is the next step for the model.",
+ "grid": {
+  "rows": [
+   {
+    "dx": 500,
+    "cells": "64 \u00d7 52",
+    "winter_chp2": 74.84279635575564,
+    "winter_all": 55.707796316451756,
+    "summerPred": 9.263927881368652
+   },
+   {
+    "dx": 250,
+    "cells": "128 \u00d7 104",
+    "winter_chp2": 74.77767628896117,
+    "winter_all": 55.642676288955165,
+    "summerPred": 9.235423976934317
+   },
+   {
+    "dx": 125,
+    "cells": "256 \u00d7 208",
+    "winter_chp2": 74.78570144625768,
+    "winter_all": 55.650701446253066,
+    "summerPred": 9.23014471615612
+   }
+  ],
+  "note": "Halving the cell size from 250 m to 125 m changes the results by at most 0.06% (summer) and 0.014% (winter policies), far below the Monte Carlo spread. The summer value converges with observed order 2.4 (grid convergence index 0.016%); the winter values change by less than 0.1% and not monotonically, so no order can be read from them. Steady state: running the slowest-flushing sampled weather for 144 h instead of 72 h changes nothing to machine precision."
+ },
+ "mcError": {
+  "dCHP2pct": {
+   "p5": 0.748,
+   "median": 0.492,
+   "p95": 1.047
+  },
+  "winter_all": {
+   "p5": 0.759,
+   "median": 0.417,
+   "p95": 0.643
+  },
+  "summerPred": {
+   "p5": 0.263,
+   "median": 0.155,
+   "p95": 0.504
+  },
+  "note": "bootstrap standard errors of the 5th, 50th and 95th percentiles (2000 resamples)"
+ },
+ "figures": {
+  "fig1": {
+   "alt": "Histograms of the CHP-2 gas effect and of the winter mean with all policies, and box plots of the summer mean from four models against the observed 9.9 \u00b5g/m\u00b3.",
+   "caption": "Figure 1. 200 re-calibrated versions of the model. (a) CHP-2 on gas lowers the winter city mean by 19.1% (90% range 10.7\u201329.6%). (b) All four policies (both CHPs on gas, half the coal stoves on gas, traffic \u221220%) give 56.9 \u00b5g/m\u00b3 (49.7\u201362.7). (c) Summer mean, never fitted: boxes 25\u201375%, whiskers 5\u201395%; dashed line: observed (Tursumbayeva et al., 2022). Grey bands in a and b: 90% ranges."
+  },
+  "fig2": {
+   "alt": "Bar charts of standardised rank regression coefficients of 14 inputs for three outputs.",
+   "caption": "Figure 2. Which uncertain inputs drive each result: standardised rank regression coefficients from the 200 versions (R\u00b2 of each rank regression in the panel title). Inputs below 0.05 for all three outputs are not shown. The source shares are linked (they sum to one), so their coefficients can exceed 1 in size."
+  }
+ },
+ "chp3": {
+  "maxEffectSouth": 0.0023021506668357006,
+  "savingNorth": 11.80155390625464,
+  "boxModel": 2.937
+ }
+}

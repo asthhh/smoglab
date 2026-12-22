@@ -20,6 +20,7 @@
     <nav class="tabs" role="tablist" aria-label="Sections">
       <button role="tab" id="tab-explore" aria-controls="panel-explore" aria-selected="true">Explore</button>
       <button role="tab" id="tab-verify" aria-controls="panel-verify" aria-selected="false">Verification</button>
+      <button role="tab" id="tab-uq" aria-controls="panel-uq" aria-selected="false">Uncertainty</button>
       <button role="tab" id="tab-method" aria-controls="panel-method" aria-selected="false">Method &amp; sources</button>
     </nav>
   </header>
@@ -117,6 +118,36 @@
           <tbody></tbody>
         </table>
       </div>
+    </section>
+
+    <!-- UNCERTAINTY -->
+    <section id="panel-uq" role="tabpanel" aria-labelledby="tab-uq" hidden>
+      <article class="card wide prose uq">
+        <p class="new-note">New on 22 December 2026, for the GIL Global Mathematical Modeling &amp; Innovation Challenge: this whole tab. The model, the verification suite and the calibration were built earlier.</p>
+        <h2>How sure are these numbers? 200 versions of Almaty</h2>
+        <p>Every input that we only know roughly was varied at once: winter and summer weather (mixing height, wind speed and direction, eddy diffusivity, ventilation, deposition, regional background), the source shares, how CHP emissions split between plants, the summer CHP load and how much the gas conversions cut. <span id="uq-n"></span> Each version is solved to steady state with the same code as the map and then <b>re-calibrated</b> to the observed winter mean of 94 µg/m³, exactly as the app does.</p>
+        <div class="uq-stats" id="uq-stats"></div>
+        <figure><img src="docs/uq/fig1-distributions.png" alt="" id="uq-fig1" loading="lazy"><figcaption id="uq-cap1"></figcaption></figure>
+
+        <h2>Is the summer match just luck?</h2>
+        <p>The summer mean is never fitted. Simpler models get it from the same inputs, too, so we can see which physics the match needs:</p>
+        <table class="checks" id="uq-ladder"><thead><tr><th scope="col">Model of the summer mean</th><th scope="col">Median [90% range]</th><th scope="col">vs observed 9.9</th></tr></thead><tbody></tbody></table>
+        <p id="uq-ladder-note"></p>
+
+        <h2>What drives the uncertainty</h2>
+        <figure><img src="docs/uq/fig2-sensitivity.png" alt="" id="uq-fig2" loading="lazy"><figcaption id="uq-cap2"></figcaption></figure>
+        <p id="uq-sens-note"></p>
+
+        <h2>Where a plant stands matters: CHP-3</h2>
+        <p id="uq-chp3"></p>
+
+        <h2>Is the 250 m grid fine enough?</h2>
+        <table class="checks" id="uq-grid"><thead><tr><th scope="col">Grid</th><th scope="col">Cells</th><th scope="col">CHP-2 on gas</th><th scope="col">All policies</th><th scope="col">Summer prediction</th></tr></thead><tbody></tbody></table>
+        <p id="uq-grid-note"></p>
+
+        <h2>Data and code</h2>
+        <p>Report: <a href="docs/uq/SmogLab-uncertainty-report.pdf">SmogLab-uncertainty-report.pdf</a>. Samples, outputs and scripts: <a href="https://github.com/asthhh/smoglab/tree/main/uq">uq/</a> in the repository (rerun with <code>node uq/uq_worker.mjs uq/samples.csv 1 200 out.jsonl</code>).</p>
+      </article>
     </section>
 
     <!-- METHOD -->

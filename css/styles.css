@@ -86,3 +86,15 @@ details summary { cursor: pointer; font-weight: 600; margin-top: 6px; }
 .eq { font-family: "Cambria Math", "Latin Modern Math", Georgia, serif; font-size: 1.2rem; background: #f7f5f1; border-radius: 10px; padding: 12px 16px; text-align: center; overflow-x: auto; }
 .sources li { margin-bottom: 6px; }
 .foot { text-align: center; color: var(--muted); font-size: .85rem; padding: 10px 20px 26px; }
+
+.uq figure { margin: 14px 0; }
+.uq figure img { width: 100%; height: auto; border: 1px solid var(--line); border-radius: 10px; background: #fff; }
+.uq figcaption { font-size: .85rem; color: var(--muted); margin-top: 6px; }
+.new-note { background: var(--accent-soft); border-left: 4px solid var(--accent); padding: 8px 12px; border-radius: 8px; font-size: .9rem; }
+.uq-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin: 12px 0; }
+.uq-stat { border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; }
+.uq-stat .v { font-size: 1.6rem; font-weight: 800; font-variant-numeric: tabular-nums; line-height: 1.2; }
+.uq-stat .r { font-size: .88rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.uq-stat p { margin: 0; }
+.tabs { flex-wrap: wrap; }
+@media (max-width: 640px) { .uq .checks { display: block; overflow-x: auto; } .uq .checks td:nth-child(2) { white-space: normal; } }
