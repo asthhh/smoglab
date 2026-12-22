@@ -140,10 +140,6 @@ tests/          Node test suite
 7. AFP (2020), citing the Almaty city administration on emission shares. https://thenews.com.pk/print/616213-smog-veils-central-asia-cities-as-smoky-stoves-choke-locals
 8. WHO Global Air Quality Guidelines (2021): PM2.5 24-hour guideline 15 µg/m³, interim targets 150/100/75/50 µg/m³.
 
-## AI disclosure
-
-I used Claude (Anthropic) as an AI coding assistant while building SmogLab. I reviewed and tested the code and can explain the model, the numerics and every check. The app itself uses no AI service.
-
 ## License
 
 MIT © 2026 Asadulla Yarulin
